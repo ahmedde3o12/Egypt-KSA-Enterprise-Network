@@ -1,1 +1,108 @@
-
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Egypt-ISP
+!
+enable secret <REMOVED>
+!
+ip dhcp pool v50
+ network 192.168.50.0 255.255.255.0
+ default-router 192.168.50.100
+ dns-server 8.8.8.8
+ip dhcp pool v60
+ network 192.168.60.0 255.255.255.0
+ default-router 192.168.60.100
+ dns-server 8.8.8.8
+ip dhcp pool v70
+ network 192.168.70.0 255.255.255.0
+ default-router 192.168.70.100
+ dns-server 8.8.8.8
+ip dhcp pool v80
+ network 192.168.80.0 255.255.255.0
+ default-router 192.168.80.100
+ dns-server 8.8.8.8
+!
+no ip cef
+no ipv6 cef
+!
+username <USERNAME> secret <REMOVED>
+!
+ip domain-name <DOMAIN>
+!
+spanning-tree mode pvst
+!
+interface FastEthernet0/0
+ no ip address
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.50.100 255.255.255.0
+!
+interface FastEthernet0/0.60
+ encapsulation dot1Q 60
+ ip address 192.168.60.100 255.255.255.0
+!
+interface FastEthernet0/0.70
+ encapsulation dot1Q 70
+ ip address 192.168.70.100 255.255.255.0
+!
+interface FastEthernet0/0.80
+ encapsulation dot1Q 80
+ ip address 192.168.80.100 255.255.255.0
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 201.20.20.200 255.255.255.0
+ encapsulation ppp
+ ip nat outside
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 201.20.20.0 0.0.0.255 area 0
+!
+ip nat inside source list 1 interface Serial0/0/0 overload
+ip nat inside source list 2 interface Serial0/0/0 overload
+ip nat inside source list 3 interface Serial0/0/0 overload
+ip nat inside source list 4 interface Serial0/0/0 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 201.20.20.100
+!
+ip flow-export version 9
+!
+access-list 1 permit 192.168.50.0 0.0.0.255
+access-list 2 permit 192.168.60.0 0.0.0.255
+access-list 3 permit 192.168.70.0 0.0.0.255
+access-list 4 permit 192.168.80.0 0.0.0.255
+!
+line con 0
+ login local
+!
+line aux 0
+!
+line vty 0 2
+ login local
+ transport input ssh
+line vty 3 4
+ login
+!
+end
