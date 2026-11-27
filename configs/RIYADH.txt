@@ -1,1 +1,87 @@
-
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname RIYADH
+!
+ip dhcp pool v90
+ network 192.168.90.0 255.255.255.0
+ default-router 192.168.90.100
+ dns-server 8.8.8.8
+ip dhcp pool v100
+ network 192.168.100.0 255.255.255.0
+ default-router 192.168.100.100
+ dns-server 8.8.8.8
+ip dhcp pool v110
+ network 192.168.110.0 255.255.255.0
+ default-router 192.168.110.100
+ dns-server 8.8.8.8
+ip dhcp pool v120
+ network 192.168.120.0 255.255.255.0
+ default-router 192.168.120.100
+ dns-server 8.8.8.8
+!
+no ip cef
+no ipv6 cef
+!
+spanning-tree mode pvst
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.90
+ encapsulation dot1Q 90
+ ip address 192.168.90.100 255.255.255.0
+!
+interface FastEthernet0/0.100
+ encapsulation dot1Q 100
+ ip address 192.168.100.100 255.255.255.0
+!
+interface FastEthernet0/0.110
+ encapsulation dot1Q 110
+ ip address 192.168.110.100 255.255.255.0
+!
+interface FastEthernet0/0.120
+ encapsulation dot1Q 120
+ ip address 192.168.120.100 255.255.255.0
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 201.10.10.200 255.255.255.0
+ encapsulation ppp
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 201.10.10.0 0.0.0.255 area 0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 201.10.10.100
+!
+ip flow-export version 9
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+end
