@@ -1,1 +1,87 @@
-
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname JEDDAH
+!
+ip dhcp pool v10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.100
+ dns-server 8.8.8.8
+ip dhcp pool v20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.100
+ dns-server 8.8.8.8
+ip dhcp pool v30
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.100
+ dns-server 8.8.8.8
+ip dhcp pool v40
+ network 192.168.40.0 255.255.255.0
+ default-router 192.168.40.100
+ dns-server 8.8.8.8
+!
+no ip cef
+no ipv6 cef
+!
+spanning-tree mode pvst
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.100 255.255.255.0
+!
+interface FastEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.100 255.255.255.0
+!
+interface FastEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.100 255.255.255.0
+!
+interface FastEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.100 255.255.255.0
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 201.30.30.200 255.255.255.0
+ encapsulation ppp
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 201.30.30.0 0.0.0.255 area 0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 201.30.30.100
+!
+ip flow-export version 9
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+end
