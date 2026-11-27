@@ -1,1 +1,72 @@
-
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname WAN
+!
+no ip cef
+no ipv6 cef
+!
+spanning-tree mode pvst
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 201.40.40.100 255.255.255.0
+ encapsulation ppp
+ clock rate 64000
+!
+interface Serial0/0/1
+ ip address 201.10.10.100 255.255.255.0
+ encapsulation ppp
+ clock rate 64000
+!
+interface Serial0/1/0
+ ip address 201.30.30.100 255.255.255.0
+ encapsulation ppp
+ clock rate 64000
+!
+interface Serial0/1/1
+ ip address 201.20.20.100 255.255.255.0
+ encapsulation ppp
+ clock rate 64000
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 201.10.10.0 0.0.0.255 area 0
+ network 201.20.20.0 0.0.0.255 area 0
+ network 201.30.30.0 0.0.0.255 area 0
+ network 201.40.40.0 0.0.0.255 area 0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 201.10.10.200
+ip route 0.0.0.0 0.0.0.0 201.20.20.200
+ip route 0.0.0.0 0.0.0.0 201.30.30.200
+ip route 0.0.0.0 0.0.0.0 201.40.40.200
+!
+ip flow-export version 9
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+end
